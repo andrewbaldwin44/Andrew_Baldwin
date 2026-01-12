@@ -1,4 +1,4 @@
-import { Autoplay, Navigation, Pagination, A11y } from 'swiper/modules';
+import { Autoplay, Navigation, Pagination, A11y, Keyboard } from 'swiper/modules';
 import { Swiper as ReactSwiper, SwiperSlide } from 'swiper/react';
 
 import 'swiper/css';
@@ -45,7 +45,8 @@ export default function Swiper<Slide>({ Card, slides }: ISwiper<Slide>) {
       breakpoints={swiperBreakpoints}
       centeredSlides
       loop
-      modules={[Autoplay, Navigation, Pagination, A11y]}
+      modules={[Autoplay, Navigation, Pagination, A11y, Keyboard]}
+      keyboard={{ enabled: true }}
       navigation={{
         nextEl: '.swiper-button-next',
         prevEl: '.swiper-button-prev',

@@ -1,18 +1,19 @@
-export default {
+import {defineField, defineType} from 'sanity'
+
+export const orderedProjectsType = defineType({
   name: 'orderedProjects',
-  title: 'Ordered Projects',
   type: 'document',
   fields: [
-    {
+    defineField({
       name: 'projects',
-      title: 'Projects',
       type: 'array',
-      of: [{ type: 'reference', to: [{ type: 'project', title: 'Project' }], unique: true }],
-    },
+      of: [{type: 'project'}],
+    }),
   ],
   preview: {
     prepare: () => ({
       title: 'Projects',
     }),
   },
-};
+})
+
