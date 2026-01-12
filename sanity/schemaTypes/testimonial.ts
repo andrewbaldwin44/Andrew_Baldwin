@@ -14,11 +14,18 @@ export const testimonialType = defineType({
     }),
     defineField({
       name: 'feedback',
-      type: 'array',
-      of: [{type: 'block'}],
+      type: 'text',
+    }),
+    defineField({
+      name: 'exercise',
+      type: 'string',
     }),
     defineField({
       name: 'language',
+      type: 'string',
+    }),
+    defineField({
+      name: 'link',
       type: 'string',
     }),
     defineField({

@@ -27,7 +27,7 @@ export const projectType = defineType({
     defineField({
       name: 'tags',
       type: 'array',
-      of: [{type: 'projectTag'}],
+      of: [{type: 'reference', to: {type: 'projectTag'}}],
     }),
   ],
   preview: {

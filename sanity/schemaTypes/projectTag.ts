@@ -8,7 +8,7 @@ export const projectTagType = defineType({
   fields: [
     defineField({
       name: 'tag',
-      type: 'localeString',
+      type: 'string',
     }),
     defineField({
       name: 'icon',
@@ -29,7 +29,7 @@ export const projectTagType = defineType({
       icon: 'icon',
     },
     prepare: ({title, icon}) => ({
-      title: title ? title['en'] : null,
+      title: title,
       media: icon,
     }),
   },

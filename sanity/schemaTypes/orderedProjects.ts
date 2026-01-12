@@ -7,7 +7,7 @@ export const orderedProjectsType = defineType({
     defineField({
       name: 'projects',
       type: 'array',
-      of: [{type: 'project'}],
+      of: [{type: 'reference', to: {type: 'project'}}],
     }),
   ],
   preview: {
@@ -16,4 +16,3 @@ export const orderedProjectsType = defineType({
     }),
   },
 })
-
