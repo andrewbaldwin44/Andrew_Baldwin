@@ -7,7 +7,7 @@ import cmsRequest, {
 
 export const PROJECT_TAGS_QUERY = `
     *[_type == "projectTag"] {
-        "tag": tag[$lang],
+        tag,
         "iconUrl": icon["asset"]->["url"],
         "projectTagId": projectTagId["current"]
     }
