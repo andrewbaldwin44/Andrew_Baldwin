@@ -1,3 +1,5 @@
+import { PortableTextBlock } from '@portabletext/react';
+
 export interface IProjectTag {
   iconUrl: string;
   tag: string;
@@ -6,7 +8,7 @@ export interface IProjectTag {
 
 export interface IProject {
   demoLink?: string;
-  description: string;
+  description: PortableTextBlock | PortableTextBlock[];
   githubLink?: string;
   imageUrl: string;
   title: string;

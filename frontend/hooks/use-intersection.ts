@@ -14,7 +14,7 @@ export interface IIntersectionObserverEntryInit {
 const defaultThreshold = Array.from(Array(100).keys(), i => i / 100);
 
 const useIntersection = ({ threshold = defaultThreshold }: IUseIntersection = {}) => {
-  const node: React.RefObject<any> = useRef();
+  const node = useRef(null);
 
   const isIntersectionObserverAvailable = useMemo(
     () =>

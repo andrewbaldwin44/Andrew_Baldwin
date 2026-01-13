@@ -1,6 +1,7 @@
 import { NextPageContext } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { PortableTextBlock } from '@portabletext/react';
 
 import GithubSvg from 'assets/github';
 import LinkedinSvg from 'assets/linkedin';
@@ -28,11 +29,11 @@ export async function getStaticProps({ locale }: NextPageContext) {
 interface IHomepage {
   content: {
     header: string;
-    body: string;
+    body: PortableTextBlock | PortableTextBlock[];
   };
   featuredTestimonials: {
     header: string;
-    body: string;
+    body: PortableTextBlock | PortableTextBlock[];
     testimonials: ITestimonial[];
   };
   projectTags: IProjectTag[];

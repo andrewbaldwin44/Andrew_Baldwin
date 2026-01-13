@@ -26,7 +26,8 @@ export default function ProjectsPage({
   projectTags,
 }: IProjectsPage) {
   const loadMoreCallback = useCallback(
-    ({ paginationNumber }) => PROJECTS_CONTROLLER.get({ paginationNumber, locale }),
+    ({ paginationNumber }: { paginationNumber: number }) =>
+      PROJECTS_CONTROLLER.get({ paginationNumber, locale }),
     [locale],
   );
 

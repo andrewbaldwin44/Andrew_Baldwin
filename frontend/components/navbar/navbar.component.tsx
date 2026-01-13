@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { ReactNode, useRef, useState } from 'react';
 import cx from 'classnames';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -14,7 +14,7 @@ import { useTranslations } from 'hooks/use-translations';
 import Logo from 'public/logo.png';
 
 interface INavLink {
-  children: React.ReactChild;
+  children: ReactNode;
   href: string;
 }
 
@@ -40,7 +40,7 @@ function Dimmer() {
 export default function Navbar() {
   const { getTranslations } = useTranslations();
 
-  const navElement: React.RefObject<HTMLElement> = useRef(null);
+  const navElement = useRef<HTMLElement>(null);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAnimatingOut, setIsAnimatingOut] = useState(false);
@@ -84,10 +84,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div
-        className={styles.stickyTrigger}
-        ref={navbarStickyTrigger as React.RefObject<HTMLDivElement>}
-      />
+      <div className={styles.stickyTrigger} ref={navbarStickyTrigger} />
       {isMenuOpen && !isAnimatingOut && <Dimmer />}
       <nav className={navbarClasses} ref={navElement}>
         <div
