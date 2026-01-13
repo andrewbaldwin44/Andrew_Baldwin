@@ -15,6 +15,7 @@ import fetchHomepageProps from 'externalRequest/homepageProps';
 import { useTranslations } from 'hooks/use-translations';
 import HeroFull from 'public/hero-full.png';
 import { IProjectTag } from 'types/projects';
+import PortableText from 'components/PortableText';
 
 export async function getStaticProps({ locale }: NextPageContext) {
   const cmsProps = await fetchHomepageProps({ lang: locale });
@@ -93,7 +94,7 @@ export default function Homepage({ content, featuredTestimonials, projectTags }:
         <div className='container mx-auto px-3 h-full lg:flex lg:justify-between lg:items-center relative'>
           <div className='flex flex-col gap-y-6 text-justify lg:w-1/2'>
             <h2 className='text-4xl font-bold lg:text-5xl dark:text-gray-100'>{content.header}</h2>
-            <Markdown content={content.body} />
+            <PortableText value={content.body} />
           </div>
           <TechnologyIcons projectTags={projectTags} />
         </div>
@@ -104,7 +105,7 @@ export default function Homepage({ content, featuredTestimonials, projectTags }:
             {featuredTestimonials.header}
           </h2>
           <div className='text-justify lg:w-1/2'>
-            <Markdown content={featuredTestimonials.body} />
+            <PortableText value={featuredTestimonials.body} />
           </div>
           <Link className='link' href='/testimonials'>
             {getTranslations('homepage.testimonialsViewAll')}

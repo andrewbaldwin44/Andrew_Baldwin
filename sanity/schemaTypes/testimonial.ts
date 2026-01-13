@@ -1,47 +1,40 @@
-export default {
+import {defineField, defineType} from 'sanity'
+
+export const testimonialType = defineType({
   name: 'testimonial',
-  title: 'Testimonial',
   type: 'document',
   fields: [
-    {
+    defineField({
       name: 'student',
-      title: 'Student',
       type: 'string',
-    },
-    {
+    }),
+    defineField({
       name: 'studentImage',
-      title: 'Student Image',
       type: 'image',
-    },
-    {
+    }),
+    defineField({
       name: 'feedback',
-      title: 'Feedback',
       type: 'text',
-    },
-    {
+    }),
+    defineField({
       name: 'exercise',
-      title: 'Exercise',
       type: 'string',
-    },
-    {
+    }),
+    defineField({
       name: 'language',
-      title: 'Language',
       type: 'string',
-    },
-    {
+    }),
+    defineField({
       name: 'link',
-      title: 'Link',
       type: 'string',
-    },
-    {
+    }),
+    defineField({
       name: 'source',
-      title: 'Source',
       type: 'string',
-    },
-    {
+    }),
+    defineField({
       name: 'timestamp',
-      title: 'Timestamp',
       type: 'datetime',
-    },
+    }),
   ],
-};
+})

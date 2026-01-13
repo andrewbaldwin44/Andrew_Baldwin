@@ -31,7 +31,10 @@ export default function TestimonialCard({
       />
       <p>{feedback}</p>
       <div className='flex gap-x-1 justify-between mt-3'>
-        <span>{getTranslations('testimonialsPage.signature', { student, exercise })}</span>
+        <p>
+          <span className='text-purple-500 dark:text-purple-300'>@{student} </span>
+          <span>{getTranslations('testimonialsPage.signature', { exercise })}</span>
+        </p>
         {source === TESTIMONIAL_SOURCES.EXERCISM && (
           <ExercismIcon className='h-8 w-8 dark:text-white' />
         )}

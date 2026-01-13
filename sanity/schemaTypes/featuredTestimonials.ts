@@ -1,31 +1,29 @@
-export default {
+import {defineField, defineType} from 'sanity'
+
+export const featuredTestimonialsType = defineType({
   name: 'featuredTestimonials',
-  title: 'Featured Testimonials',
   type: 'document',
   fields: [
-    {
+    defineField({
       name: 'header',
-      title: 'Header',
       type: 'localeString',
-    },
-    {
+    }),
+    defineField({
       name: 'body',
-      title: 'Body',
       type: 'localeText',
-    },
-    {
+    }),
+    defineField({
       name: 'testimonials',
-      title: 'Testimonials',
       type: 'array',
-      of: [{ type: 'reference', to: [{ type: 'testimonial', title: 'Testimonial' }] }],
-    },
+      of: [{type: 'reference', to: {type: 'testimonial'}}],
+    }),
   ],
   preview: {
     select: {
       title: 'header',
     },
-    prepare: ({ title }) => ({
+    prepare: ({title}) => ({
       title: title ? title['en'] : null,
     }),
   },
-};
+})

@@ -22,14 +22,6 @@
             "position": "before"
           },
           {
-            "pattern": "App",
-            "group": "internal"
-          },
-          {
-            "pattern": "Report",
-            "group": "internal"
-          },
-          {
             "pattern": "{assets,components,externalRequest,hooks,pages,public,styles,translations,types,utils}/**",
             "group": "internal"
           }

@@ -30,7 +30,7 @@
     "testimonialsViewAll": "View All Testimonials"
   },
   "testimonialsPage": {
-    "signature": "- @<%= student %> on <%= exercise %>"
+    "signature": "on <%= exercise %>"
   },
   "projectsPage": {
     "filters": "Filter Projects",

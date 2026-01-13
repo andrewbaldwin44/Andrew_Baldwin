@@ -1,48 +1,43 @@
-export default {
+import {defineField, defineType} from 'sanity'
+
+export const projectType = defineType({
   name: 'project',
-  title: 'Project',
   type: 'document',
   fields: [
-    {
+    defineField({
       name: 'title',
-      title: 'Title',
       type: 'localeString',
-    },
-    {
+    }),
+    defineField({
       name: 'description',
-      title: 'Description',
       type: 'localeText',
-    },
-    {
+    }),
+    defineField({
       name: 'githubLink',
-      title: 'Githb Link',
       type: 'string',
-    },
-    {
+    }),
+    defineField({
       name: 'demoLink',
-      title: 'Demo Link',
       type: 'string',
-    },
-    {
+    }),
+    defineField({
       name: 'image',
-      title: 'Image',
       type: 'image',
-    },
-    {
+    }),
+    defineField({
       name: 'tags',
-      title: 'Tags',
       type: 'array',
-      of: [{ type: 'reference', to: [{ type: 'projectTag', title: 'Project Tag' }] }],
-    },
+      of: [{type: 'reference', to: {type: 'projectTag'}}],
+    }),
   ],
   preview: {
     select: {
       title: 'title',
       image: 'image',
     },
-    prepare: ({ title, image }) => ({
+    prepare: ({title, image}) => ({
       title: title ? title['en'] : null,
       media: image,
     }),
   },
-};
+})
