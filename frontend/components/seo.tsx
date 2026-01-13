@@ -1,5 +1,5 @@
-import { NextSeo } from 'next-seo';
-
+import Head from "next/head";
+import { generateNextSeo } from "next-seo/pages";
 import { useTranslations } from 'hooks/use-translations';
 
 interface ISEO {
@@ -12,12 +12,15 @@ function SEO({ seoTranslationKey, noindex = false, nofollow = false }: ISEO) {
   const { getTranslations } = useTranslations();
 
   return (
-    <NextSeo
-      description={getTranslations(`seo.description.${seoTranslationKey}`)}
-      nofollow={nofollow}
-      noindex={noindex}
-      title={`Andrew Baldwin | ${getTranslations(`seo.title.${seoTranslationKey}`)}`}
-    />
+    <Head>
+        {generateNextSeo({
+          title: `Andrew Baldwin | ${getTranslations(`seo.title.${seoTranslationKey}`)}`,
+          description: getTranslations(`seo.description.${seoTranslationKey}`),
+          noindex: noindex,
+          nofollow: nofollow,
+  
+        })}
+      </Head>
   );
 }
 

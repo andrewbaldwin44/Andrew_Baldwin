@@ -7,7 +7,7 @@ import cmsRequest, {
 
 const PROJECTS_QUERY = `
   *[_type == "orderedProjects"] {
-    "projects": projects[]->{
+    "projects": projects[][$paginationNumber..($paginationNumber+${CMS_PAGINATION.end})]->{
       "title": title[$lang],
       "description": description[$lang],
       githubLink,
@@ -18,7 +18,7 @@ const PROJECTS_QUERY = `
         "iconUrl": icon["asset"]->["url"],
         "projectTagId": projectTagId["current"]
       },
-    }[$paginationNumber..($paginationNumber+${CMS_PAGINATION.end})]
+    }
   }[0]
 `;
 

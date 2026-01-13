@@ -41,7 +41,6 @@ export const localeText = defineType({
   fields: supportedLanguages.map((lang) => ({
     title: lang.title,
     name: lang.id,
-
     type: 'array',
     of: [{type: 'block'}],
     fieldset: lang.isDefault ? undefined : 'translations',

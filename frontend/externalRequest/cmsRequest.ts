@@ -1,4 +1,4 @@
-import sanityClient from '@sanity/client';
+import { createClient } from '@sanity/client';
 
 export interface ICmsRequestVariables {
   lang?: string;
@@ -19,16 +19,17 @@ export enum CMS_PAGINATION {
   end = 49,
 }
 
-const client = sanityClient({
-  projectId: process.env.SANITY_CLIENT_ID,
-  apiVersion: 'v1',
-  dataset: process.env.SANITY_DATASET,
+const client = createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+  dataset: 'production',
+  apiVersion: '2026-01-13',
   useCdn: true,
+  perspective: 'published',
 });
 
 export async function cmsRequestResponse(
   response: string,
-  cmsEntry: typeof CMS_ENTRIES[keyof typeof CMS_ENTRIES],
+  cmsEntry: (typeof CMS_ENTRIES)[keyof typeof CMS_ENTRIES],
   paginationNumber: number = CMS_PAGINATION.start,
 ) {
   const cmsEntryLength = await client.fetch(CMS_ENTRY_LENGTH_QUERY, { cmsEntry });

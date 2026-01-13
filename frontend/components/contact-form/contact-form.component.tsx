@@ -11,20 +11,32 @@ export default function ContactForm() {
 
   const [success, setSuccess] = useState(false);
   const [hasFormSubmitted, setHasFormSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState<string>();
 
   const disableForm = (formElement: HTMLFormElement) => {
     formElement.style.opacity = '0.6';
     formElement.style.pointerEvents = 'none';
   };
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const enableForm = (formElement: HTMLFormElement) => {
+    formElement.style.opacity = '1';
+    formElement.style.pointerEvents = 'all';
+  };
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     disableForm(e.target as HTMLFormElement);
     setHasFormSubmitted(true);
-    sendEmail(e.target as HTMLFormElement, setSuccess, setErrorMessage);
-
-    (e.target as HTMLFormElement).reset();
+    try {
+      await sendEmail(e.target as HTMLFormElement);
+      setSuccess(true);
+    } catch {
+      setErrorMessage(
+        'Sorry but an unexpected error has occured. Please try again, or contact me directly at andrew.baldwin44@outlook.com',
+      );
+      enableForm(e.target as HTMLFormElement);
+    }
+    setHasFormSubmitted(false);
   };
 
   return (
@@ -89,8 +101,9 @@ export default function ContactForm() {
                 rows={4}
               />
             </label>
+            {errorMessage && <p className='text-red-500'>{errorMessage}</p>}
             <button
-              className='btn-primary flex items-center justify-center w-full h-14 md:w-64 gap-x-6 mx-auto'
+              className='btn-primary flex items-center justify-center w-full h-14 gap-x-6'
               type='submit'
             >
               {hasFormSubmitted ? (
@@ -102,7 +115,6 @@ export default function ContactForm() {
                 </>
               )}
             </button>
-            {errorMessage && <p>{errorMessage}</p>}
           </form>
         </>
       )}

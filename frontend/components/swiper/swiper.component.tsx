@@ -1,5 +1,7 @@
+import cx from 'classnames';
 import { Autoplay, Navigation, Pagination, A11y, Keyboard } from 'swiper/modules';
 import { Swiper as ReactSwiper, SwiperSlide } from 'swiper/react';
+import styles from 'components/swiper/swiper.module.css';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -31,13 +33,15 @@ interface ISwiper<Slide> {
   slides: Slide[];
 }
 
+const navigationButtonClasses = cx(
+  styles.navigationIcon,
+  'force-hidden md:force-flex bg-white p-6 shadow-2xl border rounded-full transition-colors hover:border-purple-500 dark:bg-gray-900 dark:border-gray-900 hover:dark:border-purple-500',
+);
+
 export default function Swiper<Slide>({ Card, slides }: ISwiper<Slide>) {
   if (!slides) {
     return null;
   }
-
-  const navigationButtonClasses =
-    'force-hidden md:force-flex bg-white p-10 shadow-2xl border rounded-full transition-colors hover:border-purple-500 dark:bg-gray-900 dark:border-gray-900 hover:dark:border-purple-500';
 
   return (
     <ReactSwiper

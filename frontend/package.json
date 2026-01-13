@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@portabletext/react": "^6.0.2",
     "@sanity/client": "^7.14.0",
     "classnames": "^2.3.1",
     "next": "^16.1.1",
@@ -24,7 +25,7 @@
   "devDependencies": {
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.3",
-    "@types/tailwindcss": "^4.1.18",
+    "@types/tailwindcss": "^2.2.4",
     "@typescript-eslint/eslint-plugin": "^6.7.2",
     "@typescript-eslint/parser": "^6.7.2",
     "autoprefixer": "^10.4.0",
@@ -36,7 +37,8 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-unused-imports": "^3.0.0",
     "postcss": "^8.4.5",
-    "tailwindcss": "^4.1.18",
+    "prettier": "^3.7.4",
+    "tailwindcss": "^3.0.7",
     "typescript": "^5.9.3"
   },
   "engines": {

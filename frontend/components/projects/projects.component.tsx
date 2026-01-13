@@ -4,6 +4,7 @@ import ProjectTagIcon from 'components/project-tag-icon/project-tag-icon';
 import { IProject } from 'types/projects';
 
 import useFilterProjects from './use-filter-projects';
+import PortableText from 'components/PortableText';
 
 interface IProjects {
   projects: IProject[];
@@ -29,9 +30,7 @@ export default function Projects({ projects }: IProjects) {
                 <h2 className='text-xl h-16 flex items-center font-bold dark:text-gray-100'>
                   {title}
                 </h2>
-                <p className='mb-6 lg:mb-8 xl:mb-10 md:text-justify dark:text-gray-400'>
-                  {description}
-                </p>
+                <PortableText value={description} />
               </div>
 
               <div>
