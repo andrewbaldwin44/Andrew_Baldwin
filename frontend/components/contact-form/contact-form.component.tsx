@@ -31,9 +31,7 @@ export default function ContactForm() {
       await sendEmail(e.target as HTMLFormElement);
       setSuccess(true);
     } catch {
-      setErrorMessage(
-        'Sorry but an unexpected error has occured. Please try again, or contact me directly at andrew.baldwin44@outlook.com',
-      );
+      setErrorMessage(getTranslations('contactPage.emailError'));
       enableForm(e.target as HTMLFormElement);
     }
     setHasFormSubmitted(false);

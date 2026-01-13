@@ -44,7 +44,8 @@
     "message": "Message:",
     "send": "Send",
     "emailSent": "Email successfully sent!",
-    "emailSentThanks": "Thanks for reaching out!"
+    "emailSentThanks": "Thanks for reaching out!",
+    "emailError": "Sorry but an unexpected error has occured. Please try again, or contact me directly at andrew.baldwin44@outlook.com"
   },
   "fourOhFourPage": {
     "header": "404",

@@ -127,7 +127,7 @@ export default function Navbar() {
               ),
             )}
             <li className='hidden md:block w-0.5 h-6 bg-black-500 dark:bg-gray-300' />
-            <li className='flex gap-x-6 lg:gap-x-10'>
+            <li className='flex gap-x-6 lg:gap-x-8'>
               <LanguageToggle />
               <div className='border-black-500 dark:border-gray-300 border-l md:hidden' />
               <DarkLightToggle />

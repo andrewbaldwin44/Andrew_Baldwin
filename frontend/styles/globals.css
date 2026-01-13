@@ -191,6 +191,10 @@ body {
   --swiper-theme-color: white !important;
 }
 
+.dark button {
+  @apply text-white;
+}
+
 .dark input,
 .dark textarea {
   caret-color: #f3f4f6;

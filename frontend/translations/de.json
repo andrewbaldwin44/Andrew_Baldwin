@@ -1,0 +1,66 @@
+{
+  "seo": {
+    "title": {
+      "home": "Startseite",
+      "projects": "Projekte",
+      "testimonials": "Bewertungen",
+      "contact": "Kontakt",
+      "fourOhFour": "404: Seite nicht gefunden"
+    },
+    "description": {
+      "home": "Meine Website, die meine Arbeit beschreibt!",
+      "projects": "Meine Projekte",
+      "testimonials": "Meine Studentenbewertung",
+      "contact": "Schreiben Sie mir eine Nachricht!",
+      "fourOhFour": "Seite nicht gefunden"
+    }
+  },
+  "navbar": {
+    "navlinks": [
+      { "href": "/projects", "text": "Projekte" },
+      { "href": "/testimonials", "text": "Bewertungen" },
+      { "href": "/contact", "text": "Kontakt" }
+    ]
+  },
+  "homepage": {
+    "header": "Hallo, ich bin,",
+    "subheader": "Full-Stack Web Developer",
+    "aboutMe": "Über mich",
+    "recentProjects": "Meine letzten Projekte ansehen",
+    "testimonialsViewAll": "Alle Bewertungen anzeigen"
+  },
+  "testimonialsPage": {
+    "signature": "am <%= exercise %>"
+  },
+  "projectsPage": {
+    "filters": "Projekte filtern",
+    "clearFilters": "Filter löschen"
+  },
+  "contactPage": {
+    "header": "Senden Sie mir eine Nachricht!",
+    "name": "Name:",
+    "email": "Email:",
+    "subject": "Betreff:",
+    "message": "Nachricht:",
+    "send": "Senden Sie",
+    "emailSent": "E-Mail erfolgreich gesendet!",
+    "emailSentThanks": "Danke, dass Sie sich gemeldet haben!",
+    "emailError": "Es tut uns leid, aber es ist ein unerwarteter Fehler aufgetreten. Bitte versuchen Sie es erneut oder wenden Sie sich direkt an mich unter andrew.baldwin44@outlook.com"
+  },
+  "fourOhFourPage": {
+    "header": "404",
+    "message": "Diese Seite konnte leider nicht gefunden werden,",
+    "backHome": "Nach Startseite gehen"
+  },
+  "assets": {
+    "darkMode": "Dunkler Modus einschalten",
+    "lightMode": "Lichtmodus einschalten",
+    "menu": "Menü öffnen",
+    "link": "Link",
+    "sendMail": "Mail senden",
+    "sentMail": "Die Nachricht wurde gesendet"
+  },
+  "buttons": {
+    "loadMore": "Mehr laden"
+  }
+}

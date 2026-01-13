@@ -44,7 +44,8 @@
     "message": "Message:",
     "send": "Envoyer",
     "emailSent": "Courriel envoyé avec succès !",
-    "emailSentThanks": "Merci de m'avoir contacté !"
+    "emailSentThanks": "Merci de m'avoir contacté !",
+    "emailError": "Désolé, mais une erreur inattendue s'est produite. Veuillez réessayer ou me contacter directement à l'adresse andrew.baldwin44@outlook.com"
   },
   "fourOhFourPage": {
     "header": "404",

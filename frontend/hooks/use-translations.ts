@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useRouter } from 'next/router';
 
+import de from 'translations/de.json';
 import en from 'translations/en.json';
 import fr from 'translations/fr.json';
 import { objectPath, templateString, TEMPLATE_STRING_MATCH } from 'utils/string';
@@ -8,6 +9,7 @@ import { objectPath, templateString, TEMPLATE_STRING_MATCH } from 'utils/string'
 const LANGUAGES = {
   en,
   fr,
+  de,
 };
 
 export type Locale = keyof typeof LANGUAGES;
