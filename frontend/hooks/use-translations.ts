@@ -17,7 +17,7 @@ export function useTranslations() {
   const selectedLanguage = useMemo(() => LANGUAGES[locale as Locale], [locale]);
 
   const getTranslations = useCallback(
-    (path, variables?) => {
+    (path: string, variables?: Record<string, any>) => {
       const translation = objectPath(path.split('.'), selectedLanguage);
 
       if (!translation) {

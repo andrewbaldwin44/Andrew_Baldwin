@@ -23,9 +23,9 @@ export default async function fetchTestimonials(
     const testimonials = await cmsRequest.fetch(TESTIMONIALS_QUERY, { paginationNumber });
 
     return cmsRequestResponse(testimonials, CMS_ENTRIES.TESTIMONIALS, paginationNumber);
-  } catch ({ message }) {
+  } catch (e) {
     // eslint-disable-next-line no-console
-    console.error('Testimonials CMS Request Failed:', message);
+    console.error(`Testimonials CMS Request Failed: ${e}`);
 
     return { response: null, paginationNumber: null };
   }

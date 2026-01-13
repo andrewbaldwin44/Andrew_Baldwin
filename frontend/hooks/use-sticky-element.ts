@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
+import { RefObject, useMemo } from 'react';
 
 import useIntersection from 'hooks/use-intersection';
 
-export default function useStickyElement() {
+export default function useStickyElement(): [boolean, RefObject<any>] {
   const { node: stickyTrigger, entry: stickyTriggerObserver } = useIntersection();
 
   const isSticky = useMemo(

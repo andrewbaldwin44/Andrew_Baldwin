@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { RefObject, useEffect } from 'react';
 
 interface IUseOnClickOutsideOptions {
   shouldAddListeners: boolean;
 }
 
 export default function useOnClickOutside(
-  ref: React.RefObject<HTMLElement>,
+  ref: RefObject<HTMLElement | null>,
   handler: (event: MouseEvent | TouchEvent) => void,
   { shouldAddListeners }: IUseOnClickOutsideOptions,
 ) {
